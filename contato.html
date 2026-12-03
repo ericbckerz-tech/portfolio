@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contato — Seu Nome</title>
+<meta name="description" content="Contrate Seu Nome para shows, parcerias, feats e batalhas. Fale pelo WhatsApp.">
+<meta name="theme-color" content="#FFE500">
+<meta property="og:title" content="Contato — Seu Nome"><meta property="og:description" content="Contrate Seu Nome para shows, parcerias, feats e batalhas. Fale pelo WhatsApp."><meta property="og:type" content="website">
+<script>try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<canvas id="spray" aria-hidden="true"></canvas>
+<header id="hd"></header>
+<main id="main">
+<section class="top wrap"><span class="kicker">bora fazer barulho</span><h1 class="rv">Contato</h1><p class="intro">Preencha o formulário e a mensagem abre no WhatsApp, já pronta para enviar.</p></section>
+<section><div class="wrap contact">
+<form id="f" class="rv">
+<label>Seu nome<input name="n" required autocomplete="name"></label>
+<label>Assunto<select name="a"><option>Show</option><option>Parceria / feat</option><option>Batalha</option><option>Imprensa</option><option>Outro</option></select></label>
+<label>Cidade e data<input name="c" placeholder="Ex.: Itajaí, SC, em março"></label>
+<label>Mensagem<textarea name="m" required></textarea></label>
+<button class="btn y" type="submit">Enviar pelo WhatsApp</button>
+</form>
+<ul class="ch rv"><li><a href="https://wa.me/5547988927232">WhatsApp<small>Resposta mais rápida</small></a></li><li><a href="#">Instagram<small>@seunome</small></a></li><li><a href="#">YouTube<small>Clipes e lives</small></a></li><li><a href="#">E-mail<small>contato@seusite.com.br</small></a></li></ul>
+</div></section>
+<section><div class="wrap"><h2 class="rv">Dúvidas <em>comuns</em></h2><div style="margin-top:2rem;border-top:2px solid var(--ink)">
+<details class="rv"><summary>Como contratar um show?</summary><p>Mande a cidade, a data, o tipo de evento e o público esperado. Eu respondo com cachê e rider.</p></details>
+<details class="rv"><summary>Faz feat e parcerias?</summary><p>Sim. Mande a sua música ou a ideia e um link para ouvir o seu trabalho.</p></details>
+<details class="rv"><summary>Atende fora de Santa Catarina?</summary><p>Sim, combinando deslocamento e hospedagem. Veja os detalhes no rider técnico.</p></details>
+<details class="rv"><summary>Onde pego fotos e release?</summary><p>No kit de imprensa, na página <a href="sobre.html" style="text-decoration:underline">Sobre</a>.</p></details>
+</div></div></section>
+</main>
+<script>
+document.getElementById("f").addEventListener("submit",function(e){e.preventDefault();var d=new FormData(e.target);
+var t="Olá! Sou "+d.get("n")+". Assunto: "+d.get("a")+(d.get("c")?". Local/data: "+d.get("c"):"")+".\n"+d.get("m");
+location.href="https://wa.me/5547988927232?text="+encodeURIComponent(t)});
+</script>
+<footer id="ft"></footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
