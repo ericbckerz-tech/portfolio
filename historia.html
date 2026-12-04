@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>História do hip hop em Santa Catarina — Hip Hop BC</title>
+<meta name="description" content="Linha do tempo, cidades, elementos e glossário do hip hop catarinense.">
+<meta name="theme-color" content="#0A0A0B">
+<meta property="og:title" content="História do hip hop em Santa Catarina — Hip Hop BC"><meta property="og:description" content="Linha do tempo, cidades, elementos e glossário do hip hop catarinense."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Bebas+Neue&family=Permanent+Marker&family=Rock+Salt&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<canvas id="spray" aria-hidden="true"></canvas>
+<header id="hd"></header>
+<main id="main">
+<section class="top wrap" data-ghost="1973"><span class="kicker">hip hop em santa catarina</span><h1 class="rv">História</h1>
+<p class="intro rv">O hip hop nasceu no Bronx, em Nova York, e se espalhou pelo mundo. Em Santa Catarina ele chegou pelos salões de dança, pelas rádios e pelas fitas cassete, ocupou praças e calçadões e, com o tempo, se organizou em coletivos, festivais e até em leis. A linha do tempo abaixo reúne registros de pesquisadores e dos próprios hip hoppers. É uma história plural, que ainda está sendo coletada.</p></section>
+<section><div class="wrap">
+<div class="split rv"><figure class="fr"><img src="assets/img/foto-6.svg" alt="Memória viva" loading="lazy" width="800" height="600"><figcaption>Memória viva</figcaption></figure><div class="tx"><span class="kicker">memória</span><h3>Uma cultura contada por quem viveu</h3><p>Os registros vêm de pesquisadores e de hip hoppers de várias cidades. Troque esta foto por uma imagem de arquivo da cena.</p></div></div><h3 class="sh rv" style="margin-top:0">Os cinco elementos</h3><div class="els" id="els"></div>
+<h3 class="sh rv">Linha do tempo</h3><div class="tl" id="tl"><i class="fill"></i></div>
+<h3 class="sh rv">Oito cidades no inventário</h3><div class="cities" id="cities"></div>
+<h3 class="sh rv">Glossário</h3>
+<div class="gl rv"><div><b>B-boy / B-girl</b><p>Quem dança breaking.</p></div><div><b>Beat</b><p>A base instrumental sobre a qual o MC rima.</p></div><div><b>Freestyle</b><p>Rima improvisada, sem texto escrito.</p></div><div><b>Batalha</b><p>Disputa de rimas improvisadas entre MCs.</p></div><div><b>Cypher / roda</b><p>Círculo de pessoas rimando ou dançando.</p></div><div><b>Sample</b><p>Trecho de outra gravação reaproveitado na base.</p></div></div>
+<p class="note rv">Fontes: Inventário Participativo Cultural do Hip Hop de Santa Catarina (2023); artigo “Cenário da cultura hip hop de Criciúma e no estado de Santa Catarina” (Flôr, Cabral e Souza); Boletim do Arquivo Histórico de Joinville nº 24 (2023); Assembleia Legislativa de Santa Catarina. O inventário não é definitivo, e muitas cidades e personagens ainda faltam nele.</p>
+</div></section>
+<div class="tapes" aria-hidden="true"><div class="tape a" data-mq="Bora fazer barulho|Show|Parceria|Feat|Batalha"></div><div class="tape b" data-mq="Chama no zap|Contrate|Hip hop é cultura"></div></div>
+<section class="end"><div class="wrap"><h2 class="rv">Bora fazer barulho?</h2><p class="intro rv" style="margin:1.5rem auto 0">Shows, parcerias, feats e batalhas.</p><div class="cta rv"><a class="btn y" href="contato.html">Falar comigo</a></div></div></section>
+</main>
+<script>
+(function(){
+var I=['<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3a9 9 0 0 1 9 9"/>','<circle cx="12" cy="5" r="2"/><path d="M12 7v5l-4 5M12 12l5 3M7 10l-3 2M17 9l3-2"/>','<rect x="8" y="9" width="8" height="12" rx="2"/><path d="M10 9V6h4v3M12 3v1M17 4l1-1M18 7h2M7 4 6 3"/>','<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5ZM8 7h7M8 11h7"/>'];
+var E=[["MC","A voz do hip hop: rima, poesia e ritmo sobre a batida."],["DJ","Quem comanda as batidas, a vitrola e as bases."],["Breaking","A dança de rua: giros, congelados e batalhas."],["Graffiti","A arte nas paredes: letras, cores e traços."],["Conhecimento","O quinto elemento: estudar, ensinar e passar a história adiante."]],h="";
+E.forEach(function(e,i){h+='<div class="el rv"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[i]+"</svg><b>"+e[0]+"</b><p>"+e[1]+"</p></div>"});
+document.getElementById("els").innerHTML=h;
+var L=[["1973","Bronx, Nova York","O hip hop nasce","Em bairros populares do Bronx, festas de rua com DJs, MCs e dançarinos de break dão forma a uma nova cultura jovem."],
+["Anos 80","São Paulo","Chega ao Brasil","Nas praças do centro paulistano, jovens dançam e rimam. Thaíde e DJ Hum estão entre os pioneiros do rap nacional."],
+["1985","Joinville","O break chega com o cinema","Segundo o b-boy Fábio Martelo, depois do filme Beat Street a dança toma o calçadão e as danceterias da cidade. É o registro mais antigo do inventário catarinense."],
+["1985","Criciúma","O primeiro rap no salão","Um pioneiro lembra de ouvir rap pela primeira vez na cidade nesse ano. No fim da década, a Cohab da Vila Zuleima já tem rodas e festas."],
+["1993","Tubarão e Criciúma","Rádio, fitas e academia","Em Tubarão, a rádio toca Racionais MC’s e, em 1994, o rapper Wagner K-Chaça traz fitas e discos de Florianópolis. Em Criciúma, o SOS Dance abre o primeiro espaço de ensino de street dance da cidade."],
+["1996","Itajaí","Rap, skate e hardcore","Os skatistas Tiago de Jesus e João Neto formam o Voz Ativa, depois Manifesto, e se juntam a bandas de hardcore para driblar a falta de bases."],
+["1997","Joinville e Criciúma","Palcos e mostras","O grupo The Laws é selecionado para o Festival de Dança de Joinville e, na volta, cria a Mostra de Street Dance de Criciúma."],
+["2006","Criciúma","Da coreografia à batalha","O festival Duo de Rua vira Duplo Balanço e passa a apostar na improvisação."],
+["2012","Criciúma","Festivais coletivos","Nascem o Festival Criciumense de Hip Hop e o The Urban Game, tocados pela própria comunidade."],
+["2015","Rio Negrinho e São Bento do Sul","O planalto norte entra na roda","Cerca de duas décadas depois do sul, MCs da região organizam a batalha “Só os fortes sobrevivem”."],
+["2019","Garopaba e Florianópolis","O movimento se organiza","O 3º Fórum Estadual discute o registro do breaking como patrimônio. No Conselho Estadual de Cultura, a cadeira do hip hop perde por um voto, e Nego Frank é eleito para outra vaga."],
+["2021 e 2022","Criciúma","Política pública","O hip hop ganha cadeira no conselho municipal de cultura e a lei da Semana Municipal do Hip Hop."],
+["2023","Santa Catarina","50 anos e um inventário","Oito cidades registram suas memórias no Inventário Participativo, que entra no dossiê nacional. Em outubro, audiência na Assembleia discute fomento, museu estadual e registro como patrimônio imaterial."],
+["2024","Florianópolis","Reconhecimento","A Assembleia faz sessão especial em homenagem ao movimento (31/10) e a Escola Olodum Sul recebe o 2º Fórum Estadual (8/12)."]],t="";
+L.forEach(function(e){t+='<article class="ev"><div class="yr">'+e[0]+'</div><span class="pc">'+e[1]+"</span><h4>"+e[2]+"</h4><p>"+e[3]+"</p></article>"});
+document.getElementById("tl").insertAdjacentHTML("beforeend",t);
+var C=[["Joinville","break desde 1985"],["Criciúma","SOS Dance, The Laws e festivais"],["Tubarão","rádio, fitas e rap"],["Itajaí","rap e skate"],["Laguna","danceteria e CUFA"],["Florianópolis","Olodum Sul e o Fórum"],["Rio Negrinho","o planalto norte"],["Blumenau","presente no inventário"]],c="";
+C.forEach(function(x){c+='<div class="cy rv"><b>'+x[0]+"</b><span>"+x[1]+"</span></div>"});
+document.getElementById("cities").innerHTML=c;
+})();
+</script>
+<footer id="ft"></footer>
+<script src="assets/main.js"></script>
+</body>
+</html>
