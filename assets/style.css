@@ -395,3 +395,19 @@ img{max-width:100%}
 .bg .brush,.bg .tg,.bg .wall,.bg .words,.bg .rg{display:none}
 .bg .ico:nth-of-type(n+5){display:none}
 }
+
+/* ===== v6: WhatsApp flutuante e clipes ===== */
+.wa{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;gap:.6rem;height:56px;padding:0 1.2rem 0 1rem;border-radius:99px;background:#25D366;color:#06301a;font:600 1rem var(--d);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .25s}
+.wa:hover{transform:translateY(-3px) scale(1.03)}
+.wa svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wa::before{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid #25D366;animation:waP 2.6s ease-out infinite;pointer-events:none}
+@keyframes waP{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.35,1.6);opacity:0}}
+@media(max-width:700px){.wa{width:56px;padding:0;justify-content:center}.wa span{display:none}}
+.vid.yt{padding:0;position:relative;overflow:hidden;animation:vin .6s both}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+.vid.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vf{position:absolute;inset:0;width:100%;height:100%;border:0;cursor:pointer;background:#111 center/cover;color:var(--ink);display:grid;place-items:center;font:inherit}
+.vf::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.85)),rgba(0,0,0,.25)}
+.vf .pp{position:relative;width:68px;height:68px;border-radius:50%;background:var(--g);color:#0A0A0B;display:grid;place-items:center;padding-left:4px;transition:transform .25s}
+.vf:hover .pp{transform:scale(1.12)}
+.vf b{position:absolute;left:1rem;right:1rem;bottom:.8rem;font:1.3rem var(--d);letter-spacing:.12em;text-transform:uppercase;font-weight:400;text-align:left}
