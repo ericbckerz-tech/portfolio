@@ -1,3 +1,28 @@
+/* =====================================================================
+   CONFIGURAÇÃO DO SITE — edite só aqui (agenda, WhatsApp, links e clipes)
+   ===================================================================== */
+var SITE={
+  // WhatsApp (botão flutuante). Só números, com 55 + DDD.
+  whatsapp:"5547988927232",
+  whatsappMsg:"Olá! Vim pelo site do Hip Hop BC.",
+  // Links das redes. Deixe "" para manter o botão sem link ainda.
+  links:{"spotify":"","youtube":"","apple music":"","instagram":"","e-mail":""},
+  // Clipes: cole o link ou o ID do YouTube. Sem "youtube" fica o quadro de exemplo.
+  clipes:[
+    {titulo:"Clipe um",youtube:""},
+    {titulo:"Clipe dois",youtube:""}
+  ],
+  // Agenda: tipo "batalha" aparece na Home e em Batalhas; "show" aparece em Música.
+  // data = AAAA-MM-DD. Datas que já passaram somem sozinhas. link e botao são opcionais.
+  eventos:[
+    {tipo:"batalha",data:"2026-12-18",hora:"20h",titulo:"Batalha de rima — Edição 00",local:"Nome do local",link:"",botao:""},
+    {tipo:"batalha",data:"2027-01-15",hora:"20h",titulo:"Batalha de rima — Edição 00",local:"Nome do local",link:"",botao:""},
+    {tipo:"batalha",data:"2027-02-12",hora:"20h",titulo:"Batalha de rima — Edição 00",local:"Nome do local",link:"",botao:""},
+    {tipo:"show",data:"2026-12-27",hora:"22h",titulo:"Show — Cidade, SC",local:"Nome do local",link:"",botao:"Ingressos"},
+    {tipo:"show",data:"2027-01-30",hora:"22h",titulo:"Show — Cidade, SC",local:"Nome do local",link:"",botao:"Ingressos"},
+    {tipo:"show",data:"2027-03-06",hora:"22h",titulo:"Show — Cidade, SC",local:"Nome do local",link:"",botao:"Ingressos"}
+  ]
+};
 (function(){
 var reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
 var P=[["index.html","Início"],["batalhas.html","Batalhas"],["musica.html","Música"],["sobre.html","Sobre"],["historia.html","História"],["contato.html","Contato"]];
@@ -36,9 +61,14 @@ if(cv&&!reduce&&matchMedia("(pointer:fine)").matches){var cx=cv.getContext("2d")
 function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener("resize",rs);
 addEventListener("pointermove",function(e){ci=(ci+.05)%3;for(var i=0;i<3;i++)Q.push({x:e.clientX+(Math.random()-.5)*14,y:e.clientY+(Math.random()-.5)*14,r:Math.random()*3+1,a:.9,c:K[Math.floor(ci)]})});
 (function f(){cx.clearRect(0,0,W,H);for(var i=Q.length-1;i>=0;i--){var p=Q[i];p.a-=.018;p.y+=.45;if(p.a<=0){Q.splice(i,1);continue}cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.3);cx.fill()}requestAnimationFrame(f)})()}
-// Listas de eventos (data-city, data-btn, data-href)
-document.querySelectorAll(".shows").forEach(function(sw){var c=sw.dataset.city||"Cidade, SC",b=sw.dataset.btn||"Ingressos",r=sw.dataset.href||"#",h="";
-for(var i=0;i<3;i++)h+='<li><div class="dt">00<small>MÊS</small></div><div><b>'+c+'</b>Nome do local</div><a class="btn" href="'+r+'">'+b+'</a></li>';sw.innerHTML=h});
+// Agenda (lê SITE.eventos; filtro por data-tipo, limite por data-limit)
+document.querySelectorAll(".shows").forEach(function(sw){var tp=sw.dataset.tipo,lim=+sw.dataset.limit||99,b=sw.dataset.btn||"Ingressos",r=sw.dataset.href||"#",h="",hoje=new Date();hoje.setHours(0,0,0,0);
+var M=["JAN","FEV","MAR","ABR","MAI","JUN","JUL","AGO","SET","OUT","NOV","DEZ"];
+var L=SITE.eventos.map(function(e){var p=e.data.split("-");e._d=new Date(+p[0],+p[1]-1,+p[2]);return e}).filter(function(e){return(!tp||e.tipo===tp)&&e._d>=hoje}).sort(function(a,c){return a._d-c._d}).slice(0,lim);
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+L.forEach(function(e){var ext=/^https?:/.test(e.link||"");
+h+='<li><div class="dt">'+("0"+e._d.getDate()).slice(-2)+'<small>'+M[e._d.getMonth()]+'</small></div><div><b>'+esc(e.titulo)+'</b>'+esc(e.local)+(e.hora?" · "+esc(e.hora):"")+'</div><a class="btn" href="'+esc(e.link||r)+'"'+(ext?' target="_blank" rel="noopener"':"")+'>'+esc(e.botao||b)+'</a></li>'});
+sw.innerHTML=h||'<li style="grid-template-columns:1fr;text-align:center"><div><b>Novas datas em breve</b>Acompanhe pelo Instagram ou chame no WhatsApp.</div></li>'});
 // Fundo animado, trilhos laterais e equalizador
 if(!document.querySelector(".bg")){var b=document.createElement("div");b.className="bg";b.setAttribute("aria-hidden","true");
 var sp="";for(var i=0;i<18;i++)sp+='<s class="sp t'+(i%5)+'" style="left:'+((i*37+11)%96)+'%;top:'+((i*53+7)%92)+'%;--z:'+(16+(i*13)%44)+'px;--d:'+(16+(i*7)%22)+'s;animation-delay:-'+((i*5)%20)+'s;--dx:'+((i%2?1:-1)*(20+(i*9)%50))+'px"></s>';
@@ -92,4 +122,25 @@ function pick(){var m=document.documentElement.scrollHeight-innerHeight,p=m>0?sc
 sides.forEach(function(sd){var cs=sd.children;for(var j=0;j<cs.length;j++){cs[j].classList.toggle("on",j===k);cs[j].classList.toggle("gone",j<k)}})}
 addEventListener("scroll",pick,{passive:true});addEventListener("resize",pick);pick();
 })();
+})();
+
+// ===== v6: WhatsApp flutuante, clipes e links das redes =====
+(function(){
+// Botão flutuante de WhatsApp
+var wa=document.createElement("a");wa.className="wa";wa.target="_blank";wa.rel="noopener";wa.setAttribute("aria-label","Chamar no WhatsApp");
+wa.href="https://wa.me/"+SITE.whatsapp+"?text="+encodeURIComponent(SITE.whatsappMsg);
+wa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.8 2.7 5.2 5.5 5.5l1.4-1.5-2-1-.9.9c-1-.4-2-1.4-2.4-2.4l.9-.9-1-2z"/></svg><span>Chama no zap</span>';
+document.body.appendChild(wa);
+// Links das redes (só nos que ainda estão com href="#")
+document.querySelectorAll('a[href="#"]').forEach(function(a){var t=a.textContent.trim().toLowerCase();
+Object.keys(SITE.links).forEach(function(k){var u=SITE.links[k];if(!u||t.indexOf(k)!==0)return;
+a.href=k==="e-mail"&&u.indexOf("@")>0&&u.indexOf("mailto:")!==0?"mailto:"+u:u;if(k!=="e-mail"){a.target="_blank";a.rel="noopener"}})});
+// Clipes do YouTube (carregam só no clique)
+var vs=document.querySelector(".vids");
+var C=SITE.clipes.map(function(c){var m=String(c.youtube||"").match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})|^([\w-]{11})$/);return m?{t:c.titulo,id:m[1]||m[2]}:null}).filter(Boolean);
+if(vs&&C.length){vs.innerHTML="";C.forEach(function(c){var d=document.createElement("div");d.className="vid yt";
+var bt=document.createElement("button");bt.type="button";bt.className="vf";bt.setAttribute("aria-label","Assistir "+c.t);bt.style.backgroundImage="url(https://i.ytimg.com/vi/"+c.id+"/hqdefault.jpg)";
+bt.innerHTML='<span class="pp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><b></b>';bt.querySelector("b").textContent=c.t;
+bt.addEventListener("click",function(){var f=document.createElement("iframe");f.src="https://www.youtube-nocookie.com/embed/"+c.id+"?autoplay=1&rel=0";f.title=c.t;f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.loading="lazy";d.innerHTML="";d.appendChild(f)});
+d.appendChild(bt);vs.appendChild(d)})}
 })();
